@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>L'AMOUR NOIR | 2026</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.3.0/model-viewer.min.js"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,900;1,900&family=Inter:wght@300;400&display=swap"
+        rel="stylesheet">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌹</text></svg>">
+
+    <!-- Three.js for Procedural Rose Generation -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="film-grain">
+    <div class="vignette"></div>
+
+    <section class="section fixed inset-0 flex flex-col items-center justify-center p-0" id="biometric-gate">
+        <div class="mb-16 text-center px-6">
+            <h2 class="text-[10px] uppercase tracking-[0.8em] mb-6 opacity-30 font-light">Exclusively Yours</h2>
+            <h1 class="serif text-4xl md:text-5xl italic text-gold-light">You are my Valentine</h1>
+            <p class="text-[9px] uppercase tracking-[0.4em] mt-4 opacity-20">Since you are as gorgeous as you are ,that
+                every soft sinrise can't compare</p>
+        </div>
+
+        <div class="scanner-container" id="scanner">
+            <div class="scanner-ring"></div>
+            <div class="scanner-ring" style="animation-direction: reverse; animation-duration: 15s; inset: -40px;">
+            </div>
+            <svg class="absolute inset-0" viewBox="0 0 100 100">
+                <circle class="progress-ring__circle" stroke-width="1" fill="transparent" r="48" cx="50" cy="50"
+                    stroke-dasharray="301.59" stroke-dashoffset="301.59" id="progress-circle" />
+            </svg>
+            <svg id="scanner-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path
+                    d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12" />
+                <circle cx="12" cy="12" r="3" />
+                <path d="M12 8c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4z" opacity="0.3" />
+            </svg>
+        </div>
+
+        <p id="biometric-status" class="text-[9px] uppercase tracking-[0.6em] mt-16 opacity-30 font-medium">Place your
+            thumb
+            on the Sun</p>
+    </section>
+
+    <section class="section px-4" id="cover">
+        <div class="relative w-full max-w-screen-xl mx-auto flex flex-col items-center">
+            <h2 class="text-[10px] uppercase tracking-[1em] mb-12 opacity-20 font-light">My love letter to my future
+                wife</h2>
+            <h1 class="serif text-7xl md:text-[12rem] text-center leading-[0.85] mb-8 flex flex-col items-center">
+                <span class="block -translate-x-4 md:-translate-x-12 italic font-light">Dear</span>
+                <span class="block translate-x-4 md:translate-x-12 text-gold opacity-90">Kiara</span>
+                <span class="block translate-x-4 md:translate-x-12 text-gold opacity-90">My Love</span>
+            </h1>
+            <p class="serif italic text-lg md:text-2xl opacity-60 mt-4">Valentine's Day, 2026</p>
+
+            <div class="w-px h-24 bg-gold/20 mt-20 relative">
+                <div
+                    class="absolute bottom-0 left-1/2 -translate-x-1/2 w-4 h-4 rounded-full border border-gold/40 animate-ping">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section items-start overflow-hidden" id="letter">
+        <div class="max-w-4xl mx-auto md:ml-[15%] px-6">
+            <h3 class="text-[10px] uppercase tracking-[0.8em] mb-16 opacity-30 font-light">My Letter</h3>
+            <div class="letter-reveal flex flex-col gap-12">
+                <p class="text-2xl md:text-5xl leading-[1.2] serif italic font-light">
+                    Do you remember the moment the timeline shifted? Before 2024, the world was just color and noise.
+                    Then you walked in, and everything found its <span class="text-gold">focus</span>.
+                </p>
+                <p class="text-2xl md:text-5xl leading-[1.2] serif italic font-light opacity-80">
+                    Loving you isn't just a feeling; it's my favorite routine. It's the quiet mornings, the loud
+                    laughter, and the way you look at me when you think I'm not looking. The way you make me feel.
+                </p>
+                <p class="text-2xl md:text-5xl leading-[1.2] serif italic font-light opacity-60">
+                    Our entire journey together is just the start of our story. I can't wait for every chapter we
+                    haven't written yet. I can't wait to see where this takes us. You are my person and my heart. My
+                    love for you is unbreakable
+                    and each passing day I grow more and more in love with you.
+                </p>
+                <p class="text-2xl md:text-5xl leading-[1.2] serif italic font-light opacity-60">
+                    I love you more than words can ever truly express.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section p-0 bg-zinc-950 overflow-hidden" id="unveil">
+        <div class="grid grid-cols-1 lg:grid-cols-2 w-full h-full min-h-screen">
+            <div
+                class="flex flex-col justify-center items-start px-8 md:px-24 py-20 bg-zinc-950 border-r border-white/5">
+                <h3 class="text-[10px] uppercase tracking-[0.8em] mb-12 opacity-30 font-light">My whole world</h3>
+                <h4 class="serif text-4xl md:text-7xl mb-10 leading-tight italic">Unveil my Joy <br> <span
+                        class="text-gold">My Love</span></h4>
+                <p
+                    class="editorial-text opacity-40 font-light max-w-sm mb-12 uppercase tracking-widest text-[9px] leading-loose">
+                    Draw a heart to see my whole world. There is no one else in the frame.
+                </p>
+            </div>
+            <div
+                class="relative w-full h-[60vh] lg:h-screen bg-black flex items-center justify-center group overflow-hidden">
+                <div
+                    class="relative w-full h-full max-w-xl max-h-[85vh] aspect-[3/4] overflow-hidden shadow-[0_0_80px_rgba(0,0,0,1)]">
+                    <!-- Photoflow: User should place their image here -->
+                    <img src="images/6046533080928947719.jpg" alt="The Muse"
+                        class="absolute inset-0 w-full h-full object-cover sepia-[0.3] brightness-90 transition-transform duration-[4s] group-hover:scale-105">
+                    <canvas id="scratch-canvas" class="absolute inset-0 w-full h-full z-10"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section bg-black py-40" id="gallery">
+        <div class="max-w-screen-xl mx-auto w-full px-6">
+            <div class="flex flex-col lg:flex-row justify-between items-end mb-32 border-b border-white/5 pb-12">
+                <h3 class="serif text-5xl md:text-8xl italic">The Moments</h3>
+                <p class="text-[10px] uppercase tracking-[0.8em] opacity-30 font-light mt-8">Captured of us and our
+                    memories</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-0 items-start">
+                <div class="lg:col-span-5 parallax-item group relative overflow-hidden h-[50vh] lg:h-[75vh] shadow-2xl">
+                    <div
+                        class="parallax-bg absolute inset-[-10%] w-[120%] h-[120%] sepia-[0.2] transition-all duration-[2s]">
+                        <img src="images/6046533080928947716.jpg" class="w-full h-full object-cover brightness-75">
+                    </div>
+                    <div class="absolute inset-x-0 bottom-0 p-8 lg:p-12 bg-gradient-to-t from-black/90 to-transparent">
+                        <p class="serif italic text-3xl lg:text-5xl text-gold-light transition-all duration-700">
+                            Even in the quiet chaos</p>
+                        <p class="text-[9px] uppercase tracking-[0.5em] opacity-40 mt-4 font-light">You are the only one
+                            I need.
+                        </p>
+                    </div>
+                </div>
+
+                <div
+                    class="lg:col-span-4 lg:col-start-8 parallax-item group relative overflow-hidden h-[45vh] lg:h-[65vh] lg:mt-48 shadow-2xl">
+                    <div class="parallax-bg absolute inset-[-10%] w-[120%] h-[120%] sepia-[0.2] transition-all duration-[2s]"
+                        style="transition-delay: 0.1s">
+                        <img src="images/6046533080928947721.jpg" class="w-full h-full object-cover brightness-75">
+                    </div>
+                    <div class="absolute inset-x-0 bottom-0 p-8 lg:p-12 bg-gradient-to-t from-black/90 to-transparent">
+                        <p class="serif italic text-3xl lg:text-5xl text-gold-light transition-all duration-700">
+                            The Adventure</p>
+                        <p class="text-[9px] uppercase tracking-[0.5em] opacity-40 mt-4 font-light">Building our life,
+                            one memory at a time</p>
+                    </div>
+                </div>
+
+                <div
+                    class="lg:col-span-4 lg:col-start-8 parallax-item group relative overflow-hidden h-[45vh] lg:h-[65vh] lg:mt-48 shadow-2xl">
+                    <div class="parallax-bg absolute inset-[-10%] w-[120%] h-[120%] sepia-[0.2] transition-all duration-[2s]"
+                        style="transition-delay: 0.1s">
+                        <img src="images/6046533080928947720.jpg" class="w-full h-full object-cover brightness-75">
+                    </div>
+                    <div class="absolute inset-x-0 bottom-0 p-8 lg:p-12 bg-gradient-to-t from-black/90 to-transparent">
+                        <p class="serif italic text-3xl lg:text-5xl text-gold-light transition-all duration-700">
+                            With every up and down</p>
+                        <p class="text-[9px] uppercase tracking-[0.5em] opacity-40 mt-4 font-light">I'll be there for
+                            you</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section bg-zinc-950 py-32 overflow-hidden" id="pulse-section">
+        <div id="pulse-container" class="text-center w-full max-w-4xl mx-auto px-6">
+            <h3 class="text-[10px] uppercase tracking-[1em] mb-12 opacity-30 font-light">Resonance</h3>
+            <h2 class="serif text-4xl md:text-7xl italic mb-16 text-gold-light">Two Entwined, <br> One Rhythm</h2>
+            <div
+                class="relative w-full aspect-square md:aspect-[2.4/1] flex items-center justify-center mb-12 glass border-gold/10 p-4 md:p-12 overflow-hidden">
+                <canvas id="lissajous-canvas" class="w-full h-full opacity-80"></canvas>
+                <div class="absolute inset-0 pointer-events-none border border-white/5 m-4"></div>
+            </div>
+            <p id="pulse-status"
+                class="text-[10px] uppercase tracking-[0.8em] opacity-40 transition-all duration-1000 font-medium">Touch
+                to sync our connection</p>
+        </div>
+    </section>
+
+    <section class="section relative overflow-hidden px-6" id="the-question">
+        <div class="absolute inset-0 opacity-5 flex items-center justify-center pointer-events-none">
+            <div class="serif text-[25vw] leading-none select-none italic text-gold overflow-hidden whitespace-nowrap">
+                ALWAYS FOREVER</div>
+        </div>
+        <div class="text-center relative z-10 w-full max-w-5xl mx-auto">
+            <h3 class="text-[10px] uppercase tracking-[1em] mb-16 opacity-30 font-light">I have one question for 2026...
+            </h3>
+            <h4 class="kinetic-text serif text-5xl md:text-[9rem] mb-24 leading-[1.1]" id="question-text">
+                <span class="inline-block">W</span><span class="inline-block">i</span><span
+                    class="inline-block">l</span><span class="inline-block">l</span>
+                <span class="inline-block">y</span><span class="inline-block">o</span><span
+                    class="inline-block">u</span> <br>
+                <span class="inline-block text-gold">b</span><span class="inline-block text-gold">e</span>
+                <span class="inline-block">m</span><span class="inline-block">y</span> <br>
+                <span class="italic font-light">V</span><span class="italic font-light">a</span><span
+                    class="italic font-light">l</span><span class="italic font-light">e</span><span
+                    class="italic font-light">n</span><span class="italic font-light">t</span><span
+                    class="italic font-light">i</span><span class="italic font-light">n</span><span
+                    class="italic font-light">e</span><span class="italic font-light">?</span>
+            </h4>
+            <div class="flex flex-col md:flex-row gap-8 md:gap-12 items-center justify-center mb-12">
+                <button onclick="accept()"
+                    class="group relative px-16 py-6 bg-white text-black uppercase tracking-[0.3em] text-xs font-bold overflow-hidden transition-all duration-700 hover:text-white w-full md:w-auto">
+                    <span class="relative z-10">Yes, Forever</span>
+                    <div
+                        class="absolute inset-0 bg-gold -translate-x-full group-hover:translate-x-0 transition-transform duration-700">
+                    </div>
+                </button>
+                <button onclick="accept()"
+                    class="px-16 py-6 border border-white/20 uppercase tracking-[0.3em] text-xs font-light hover:border-gold hover:text-gold transition-all duration-700 italic w-full md:w-auto">
+                    With all my heart
+                </button>
+            </div>
+
+            <div id="ar-callout" class="mt-32 opacity-0 scale-95 transition-all duration-1000 pointer-events-none">
+                <div class="max-w-lg mx-auto p-10 glass relative border-gold/20">
+                    <div
+                        class="absolute -top-3 left-1/2 -translate-x-1/2 px-5 py-1 bg-gold text-[8px] uppercase tracking-[0.4em] text-black font-extrabold shadow-lg">
+                        A Keepsake</div>
+                    <p class="text-[9px] uppercase tracking-[0.4em] mb-10 opacity-50 italic">A flower that never fades
+                    </p>
+                    <button onclick="openAR()"
+                        class="group relative px-8 py-5 bg-transparent border border-gold/40 text-gold-light overflow-hidden w-full">
+                        <span class="relative z-10 flex items-center justify-center gap-4">
+                            <svg class="w-5 h-5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.168.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
+                                    stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+                            </svg>
+                            <span class="uppercase font-medium tracking-[0.3em] text-[10px]">Invoke the Rose</span>
+                        </span>
+                        <div
+                            class="absolute inset-x-0 bottom-0 h-px bg-gold scale-x-0 group-hover:scale-x-100 transition-transform duration-1000 origin-center">
+                        </div>
+                    </button>
+                    <p class="text-[8px] uppercase tracking-[0.3em] mt-8 opacity-20 font-light text-center">Place this
+                        rose in your room as a promise for tonight</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="ar-container" class="flex flex-col">
+        <div class="p-6 flex justify-between items-center glass border-b border-white/10 z-50">
+            <span class="serif italic text-gold text-sm tracking-widest">My Heart</span>
+            <button onclick="closeAR()"
+                class="text-white uppercase text-[9px] tracking-[0.4em] opacity-60 hover:opacity-100 transition-opacity">Return</button>
+        </div>
+        <!-- 3D ASSET INTEGRATION GUIDE:
+             1. Visit Sketchfab or Poly Pizza and search for "Realistic Red Rose".
+             2. Download the model in .GLB format (Low Poly is recommended for mobile).
+             3. Place the 'rose.glb' file in the same folder as this index.html.
+             4. Update the 'src' below to: src="rose.glb"
+             
+             (Currently using a stable flower from Three.js as a high-quality placeholder) -->
+        <model-viewer id="rose-model" src="" ar ar-modes="webxr scene-viewer quick-look" camera-controls enable-pan
+            interpolation-decay="20" interaction-prompt="none" camera-target="0m 5rem 0m" environment-image="neutral"
+            environment-intensity="0.8" exposure="1.0" shadow-intensity="1" shadow-softness="0.6"
+            class="flex-grow w-full h-full bg-black/40" alt="A hyper-realistic 3D flower keepsake">
+            <button slot="ar-button"
+                class="absolute bottom-12 left-1/2 -translate-x-1/2 px-12 py-5 bg-gold text-black font-bold uppercase tracking-[0.4em] text-[10px] rounded-full shadow-2xl transition-transform active:scale-95">
+                Place in Space
+            </button>
+        </model-viewer>
+    </div>
+
+    <script type="module">
+        import { initializeRoseModel } from './rose.js';
+        import {
+            initAnimations,
+            initBiometricScanner,
+            initScratchReveal,
+            initParallax,
+            initLissajous
+        } from './app.js';
+
+        // Initialize all modules
+        document.addEventListener('DOMContentLoaded', () => {
+            initAnimations();
+            initBiometricScanner();
+            initScratchReveal();
+            initParallax();
+            initLissajous();
+            initializeRoseModel('rose-model');
+        });
+    </script>
+</body>
+
+</html>

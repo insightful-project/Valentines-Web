@@ -1,0 +1,173 @@
+:root {
+    --oxblood: #3d0202;
+    --obsidian: #080808;
+    --zinc-950: #0a0a0a;
+    --gold: #d4af37;
+    --gold-light: #f1e5ac;
+    --text-glow: rgba(212, 175, 55, 0.3);
+}
+
+body {
+    background-color: var(--obsidian);
+    color: #d1d1d1;
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    letter-spacing: -0.01em;
+}
+
+.serif {
+    font-family: 'Playfair Display', serif;
+}
+
+.font-light {
+    font-weight: 300;
+}
+
+/* Premium Aesthetics */
+.glass {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.editorial-text {
+    font-size: clamp(1rem, 0.9rem + 0.5vw, 1.5rem);
+    line-height: 1.6;
+}
+
+/* Film Grain Overlay */
+.film-grain::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('https://grainy-gradients.vercel.app/noise.svg');
+    opacity: 0.12;
+    pointer-events: none;
+    z-index: 10000;
+}
+
+.section {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 4rem 1.5rem;
+    position: relative;
+}
+
+/* Warm Vignette */
+.vignette {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at center, transparent 0%, rgba(10, 2, 2, 0.4) 100%);
+    pointer-events: none;
+    z-index: 5;
+}
+
+.reveal-container {
+    overflow: hidden;
+    display: inline-block;
+}
+
+#scratch-canvas {
+    cursor: crosshair;
+    touch-action: none;
+}
+
+.heart-pulse {
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+
+    50% {
+        transform: scale(1.1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+}
+
+.petal {
+    position: fixed;
+    pointer-events: none;
+    z-index: 1000;
+}
+
+#ar-container {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.9);
+    z-index: 2000;
+}
+
+/* Biometric Gate Styles */
+#biometric-gate {
+    background: radial-gradient(circle at center, #1a0202 0%, var(--obsidian) 100%);
+    z-index: 2000;
+}
+
+.scanner-container {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.scanner-ring {
+    position: absolute;
+    inset: -20px;
+    border: 1px solid rgba(212, 175, 55, 0.1);
+    border-radius: 50%;
+    animation: spin 10s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+#scanner-svg {
+    width: 80px;
+    height: 80px;
+    stroke: var(--gold);
+    stroke-width: 0.5;
+    fill: none;
+    opacity: 0.4;
+    transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.scanner-container:active #scanner-svg {
+    opacity: 1;
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 15px var(--text-glow));
+}
+
+.progress-ring__circle {
+    transition: stroke-dashoffset 0.1s linear;
+    transform: rotate(-90deg);
+    transform-origin: 50% 50%;
+    stroke: var(--gold);
+    filter: drop-shadow(0 0 5px var(--gold));
+}
