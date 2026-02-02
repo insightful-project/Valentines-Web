@@ -82,7 +82,7 @@ export function initBiometricScanner() {
 
     function startScan(e) {
         if (e.cancelable) e.preventDefault();
-        statusText.innerText = "Scanning Personality...";
+        statusText.innerText = "Scanning Soul...";
         statusText.classList.add('animate-pulse');
 
         // Only vibrate if the user has interacted
@@ -112,7 +112,7 @@ export function initBiometricScanner() {
             clearInterval(scanInterval);
             scanProgress = 0;
             progressCircle.style.strokeDashoffset = circumference;
-            statusText.innerText = "Verification Failed. Retry.";
+            statusText.innerText = "Please hold it down and Retry.";
             statusText.classList.remove('animate-pulse');
         }
     }
@@ -320,7 +320,26 @@ export function accept() {
 
     const alertBox = document.createElement('div');
     alertBox.className = "fixed bottom-12 left-1/2 -translate-x-1/2 z-[3000] px-10 py-5 glass border-gold/30 text-gold-light uppercase tracking-[0.5em] font-bold text-[10px] text-center";
-    alertBox.innerText = "The Story of Us | Always.";
+    alertBox.innerText = "I Love you | Always.";
+    document.body.appendChild(alertBox);
+    gsap.from(alertBox, { y: 100, opacity: 0 });
+    setTimeout(() => {
+        gsap.to(alertBox, { y: 100, opacity: 0, onComplete: () => alertBox.remove() });
+    }, 4000);
+}
+
+export function decline() {
+    for (let i = 0; i < 50; i++) {
+        createSad();
+    }
+
+    const arCallout = document.getElementById('ar-callout');
+    arCallout.classList.remove('opacity-0', 'scale-95', 'pointer-events-none');
+    arCallout.classList.add('opacity-100', 'scale-100');
+
+    const alertBox = document.createElement('div');
+    alertBox.className = "fixed bottom-12 left-1/2 -translate-x-1/2 z-[3000] px-10 py-5 glass border-gold/30 text-gold-light uppercase tracking-[0.5em] font-bold text-[10px] text-center";
+    alertBox.innerText = "I Love you | Always.";
     document.body.appendChild(alertBox);
     gsap.from(alertBox, { y: 100, opacity: 0 });
     setTimeout(() => {
@@ -379,7 +398,41 @@ function createPetal(isShatter = false) {
     document.body.appendChild(petal);
 }
 
+function createSad(isShatter = false) {
+    const face = document.createElement('div');
+    face.innerHTML = '😢';
+    face.className = 'petal text-2xl';
+
+    if (isShatter) {
+        face.style.left = '50vw';
+        face.style.top = '50vh';
+        gsap.to(face, {
+            x: (Math.random() - 0.5) * window.innerWidth * 1.5,
+            y: (Math.random() - 0.5) * window.innerHeight * 1.5,
+            rotation: Math.random() * 720,
+            opacity: 0,
+            duration: 2,
+            ease: "power2.out",
+            onComplete: () => face.remove()
+        });
+    } else {
+        face.style.left = Math.random() * 100 + 'vw';
+        face.style.top = '-5vh';
+        face.style.opacity = Math.random();
+        gsap.to(face, {
+            y: '110vh',
+            x: (Math.random() - 0.5) * 200,
+            rotation: Math.random() * 360,
+            duration: Math.random() * 3 + 2,
+            ease: "power1.out",
+            onComplete: () => face.remove()
+        });
+    }
+    document.body.appendChild(face);
+}
+
 // Expose to window for inline onclick handlers
 window.accept = accept;
+window.decline = decline;
 window.openAR = openAR;
 window.closeAR = closeAR;

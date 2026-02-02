@@ -8,8 +8,8 @@
 }
 
 body {
-    background-color: var(--obsidian);
-    color: #d1d1d1;
+    background-color: var(--oxblood);
+    color: #eaeaea;
     font-family: 'Inter', sans-serif;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
@@ -22,6 +22,10 @@ body {
 
 .font-light {
     font-weight: 300;
+}
+
+.gold {
+    color: var(--gold);
 }
 
 /* Premium Aesthetics */
